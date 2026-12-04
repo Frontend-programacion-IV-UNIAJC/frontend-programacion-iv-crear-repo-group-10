@@ -1,18 +1,21 @@
 ---
 // Paginacion.astro
-// Hoy solo se ve. Cambia de pagina cuando agreguemos JavaScript.
+// Se dibujan TODOS los numeros posibles en el build. El JavaScript de catalogo.astro
+// esconde los que sobran (con hidden) y marca la pagina actual (aria-current).
+// No se crean botones nuevos con JavaScript: asi conservan los estilos de este componente.
 const { actual = 1, total = 3 } = Astro.props;
 const paginas = Array.from({ length: total }, (_, i) => i + 1);
 ---
 
 <nav class="paginacion" aria-label="Paginas del catalogo">
-  <button class="paginacion__boton" type="button" disabled={actual === 1}>Anterior</button>
+  <button class="paginacion__boton" type="button" data-ir="anterior" disabled={actual === 1}>Anterior</button>
   <ol class="paginacion__lista">
     {paginas.map((n) => (
       <li>
         <button
           class="paginacion__boton paginacion__numero"
           type="button"
+          data-pagina={n}
           aria-current={n === actual ? "page" : undefined}
           aria-label={`Pagina ${n}`}
         >
@@ -21,7 +24,7 @@ const paginas = Array.from({ length: total }, (_, i) => i + 1);
       </li>
     ))}
   </ol>
-  <button class="paginacion__boton" type="button" disabled={actual === total}>Siguiente</button>
+  <button class="paginacion__boton" type="button" data-ir="siguiente" disabled={actual === total}>Siguiente</button>
 </nav>
 
 <style>

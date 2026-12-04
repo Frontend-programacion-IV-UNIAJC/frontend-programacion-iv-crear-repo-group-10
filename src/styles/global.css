@@ -101,6 +101,12 @@ a:hover {
   }
 }
 
+/* hidden siempre esconde, aunque la clase del elemento tenga display: flex o grid.
+   Sin esta regla, el JavaScript pone hidden y el elemento sigue visible. */
+[hidden] {
+  display: none !important;
+}
+
 /* Visible solo para lectores de pantalla */
 .solo-lectores {
   position: absolute;

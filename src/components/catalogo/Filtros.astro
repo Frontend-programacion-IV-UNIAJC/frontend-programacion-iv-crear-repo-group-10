@@ -1,7 +1,13 @@
 ---
 // Filtros.astro
 // Una fila desplazable en el celular; una barra lateral en escritorio.
-// Hoy solo se ven. Empiezan a filtrar cuando agreguemos JavaScript.
+// data-grupo dice QUE filtra el boton; data-valor, POR QUE valor.
+// El JavaScript de catalogo.astro lee esos dos datos al hacer clic.
+interface Props {
+  categorias?: string[];
+  dificultades?: string[];
+}
+
 const { categorias = [], dificultades = [] } = Astro.props;
 ---
 
@@ -9,9 +15,9 @@ const { categorias = [], dificultades = [] } = Astro.props;
   <div class="filtros__grupo">
     <p class="filtros__titulo">Categoria</p>
     <ul class="filtros__lista">
-      <li><button class="filtro" type="button" aria-pressed="true">Todas</button></li>
+      <li><button class="filtro" type="button" data-grupo="categoria" data-valor="Todas" aria-pressed="true">Todas</button></li>
       {categorias.map((c) => (
-        <li><button class="filtro" type="button" aria-pressed="false">{c}</button></li>
+        <li><button class="filtro" type="button" data-grupo="categoria" data-valor={c} aria-pressed="false">{c}</button></li>
       ))}
     </ul>
   </div>
@@ -19,8 +25,9 @@ const { categorias = [], dificultades = [] } = Astro.props;
   <div class="filtros__grupo">
     <p class="filtros__titulo">Dificultad</p>
     <ul class="filtros__lista">
+      <li><button class="filtro" type="button" data-grupo="dificultad" data-valor="Todas" aria-pressed="true">Todas</button></li>
       {dificultades.map((d) => (
-        <li><button class="filtro" type="button" aria-pressed="false">{d}</button></li>
+        <li><button class="filtro" type="button" data-grupo="dificultad" data-valor={d} aria-pressed="false">{d}</button></li>
       ))}
     </ul>
   </div>
