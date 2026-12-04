@@ -2,6 +2,12 @@
 // Card.astro
 // Resumen de una receta. Recibe la receta por props: no busca datos.
 import Etiqueta from "../ui/Etiqueta.astro";
+import type { Receta } from "../../services/api.js";
+
+interface Props {
+  receta: Receta;
+  prioridad?: boolean;
+}
 
 // prioridad: las primeras tarjetas se ven al abrir, asi que no esperan (loading="eager").
 const { receta, prioridad = false } = Astro.props;
