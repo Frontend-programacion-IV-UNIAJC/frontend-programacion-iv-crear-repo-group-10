@@ -40,7 +40,7 @@ const src = imagen.startsWith("http") ? imagen.replace("/medium", "/large") : `$
         <p class="rotulo">{categoria}</p>
         <div class="detalle__titulo">
           <h1>{nombre}</h1>
-          <button class="detalle__guardar" type="button" aria-pressed="false">
+          <button class="detalle__guardar" type="button" aria-pressed="false" data-id={receta.id}>
             <span aria-hidden="true">♡</span> Guardar
           </button>
         </div>
@@ -86,6 +86,22 @@ const src = imagen.startsWith("http") ? imagen.replace("/medium", "/large") : `$
     )}
   </div>
 </Layout>
+
+<script>
+  // El mismo cajon de favoritos que usan las tarjetas del catalogo.
+  import { leerFavoritos, alternarFavorito } from "../../scripts/favoritos.js";
+
+  const boton = document.querySelector<HTMLButtonElement>(".detalle__guardar")!;
+  const id = boton.dataset.id ?? "";
+
+  function pintar(guardada: boolean) {
+    boton.setAttribute("aria-pressed", String(guardada));
+    boton.lastChild!.textContent = guardada ? " Guardada" : " Guardar";
+  }
+
+  pintar(leerFavoritos().includes(id));
+  boton.addEventListener("click", () => pintar(alternarFavorito(id)));
+</script>
 
 <style>
   .detalle {
@@ -160,6 +176,12 @@ const src = imagen.startsWith("http") ? imagen.replace("/medium", "/large") : `$
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+  }
+
+  .detalle__guardar[aria-pressed="true"] {
+    border-color: var(--color-marca);
+    background: var(--color-marca-suave);
+    color: var(--color-marca-oscuro);
   }
 
   .detalle__etiquetas {
