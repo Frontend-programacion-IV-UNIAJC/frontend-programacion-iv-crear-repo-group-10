@@ -32,7 +32,7 @@ const normalizar = (texto: string) =>
         [receta.nombre, receta.categoria, receta.area, ...(receta.ingredientes ?? [])].join(" ")
       )}
     >
-      <Card receta={receta} />
+      <Card receta={receta} prioridad={i < Math.min(3, mostrar)} />
     </li>
   ))}
 </ul>

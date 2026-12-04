@@ -42,6 +42,7 @@ const paginas = Math.ceil(recetas.length / POR_PAGINA);
           <strong id="conteo-numero">{recetas.length}</strong>{" "}
           <span id="conteo-texto">recetas encontradas</span>
         </p>
+        <h2 class="solo-lectores">Recetas</h2>
         <CardGrid recetas={recetas} mostrar={POR_PAGINA} />
 
         <div id="sin-resultados" hidden>

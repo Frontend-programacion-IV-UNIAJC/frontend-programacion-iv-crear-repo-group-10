@@ -3,7 +3,8 @@
 // Resumen de una receta. Recibe la receta por props: no busca datos.
 import Etiqueta from "../ui/Etiqueta.astro";
 
-const { receta } = Astro.props;
+// prioridad: las primeras tarjetas se ven al abrir, asi que no esperan (loading="eager").
+const { receta, prioridad = false } = Astro.props;
 const { id, nombre, categoria, area, imagen, minutos, dificultad } = receta;
 const base = import.meta.env.BASE_URL;
 // Las imagenes de prueba son locales (img/recetas/...); las de la API ya traen https://
@@ -19,7 +20,7 @@ const src = imagen.startsWith("http") ? imagen : `${base}${imagen}`;
       alt=""
       width="400"
       height="300"
-      loading="lazy"
+      loading={prioridad ? "eager" : "lazy"}
     />
     <span class="tarjeta__tiempo">{minutos} min</span>
     <button
