@@ -135,11 +135,11 @@ Se configura una sola vez en GitHub: **Settings → Pages → Build and deployme
 
 ## Rendimiento
 
-Resultados de Lighthouse en modo móvil, sobre el sitio construido. Los informes completos están en [`docs/evidencias/lighthouse`](docs/evidencias/lighthouse).
+Resultados de Lighthouse en modo móvil, sobre la página publicada. Los informes completos están en [`docs/evidencias/lighthouse`](docs/evidencias/lighthouse).
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Inicio | 100 | 100 | 100 | 100 |
+| Inicio | 96 | 100 | 100 | 100 |
 | Catálogo | 99 | 100 | 100 | 100 |
 | Detalle | 99 | 100 | 100 | 100 |
 | Favoritos | 100 | 100 | 100 | 100 |
