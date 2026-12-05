@@ -2,6 +2,12 @@
 // Estado.astro
 // "Vacio" y "Error" comparten la misma estructura: icono, titulo,
 // explicacion y una salida. Solo cambian el icono, el color y los textos.
+interface Props {
+  tipo?: "vacio" | "error";
+  titulo: string;
+  mensaje: string;
+}
+
 const { tipo = "vacio", titulo, mensaje } = Astro.props;
 const esError = tipo === "error";
 ---

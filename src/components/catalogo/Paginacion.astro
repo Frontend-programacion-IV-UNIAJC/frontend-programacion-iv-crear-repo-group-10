@@ -3,6 +3,11 @@
 // Se dibujan TODOS los numeros posibles en el build. El JavaScript de catalogo.astro
 // esconde los que sobran (con hidden) y marca la pagina actual (aria-current).
 // No se crean botones nuevos con JavaScript: asi conservan los estilos de este componente.
+interface Props {
+  actual?: number;
+  total?: number;
+}
+
 const { actual = 1, total = 3 } = Astro.props;
 const paginas = Array.from({ length: total }, (_, i) => i + 1);
 ---

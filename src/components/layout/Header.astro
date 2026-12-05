@@ -2,6 +2,11 @@
 // Header.astro
 // Marca y navegacion principal. El enlace de la pagina actual queda marcado.
 const base = import.meta.env.BASE_URL;
+interface Props {
+  /** Clave del enlace que queda marcado: "inicio", "catalogo", "favoritos"... */
+  activo?: string;
+}
+
 const { activo } = Astro.props;
 
 const enlaces = [

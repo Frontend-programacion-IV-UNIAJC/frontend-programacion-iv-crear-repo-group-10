@@ -1,6 +1,10 @@
 ---
 // BarraDeBusqueda.astro
 // El JavaScript de catalogo.astro escucha el campo #buscar mientras se escribe.
+interface Props {
+  placeholder?: string;
+}
+
 const { placeholder = "Buscar receta por nombre o ingrediente" } = Astro.props;
 ---
 

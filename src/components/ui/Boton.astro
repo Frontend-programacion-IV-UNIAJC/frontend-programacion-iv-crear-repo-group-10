@@ -1,10 +1,15 @@
 ---
 // Boton.astro
 // Un boton o un enlace con la misma apariencia.
-// Props:
-//   href       si viene, se dibuja como <a>; si no, como <button>
-//   variante   "primario" | "secundario" | "fantasma"
-//   tamano     "normal" | "grande"
+interface Props {
+  /** Si viene, se dibuja como <a>; si no, como <button> */
+  href?: string;
+  variante?: "primario" | "secundario" | "fantasma";
+  tamano?: "normal" | "grande";
+  tipo?: "button" | "submit" | "reset";
+  id?: string;
+}
+
 const {
   href,
   variante = "primario",

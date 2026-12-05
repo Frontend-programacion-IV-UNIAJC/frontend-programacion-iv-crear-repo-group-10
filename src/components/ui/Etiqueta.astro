@@ -1,6 +1,10 @@
 ---
 // Etiqueta.astro
 // Pildora de metadato: categoria, tiempo, dificultad.
+interface Props {
+  tono?: "neutro" | "marca";
+}
+
 const { tono = "neutro" } = Astro.props;
 ---
 
