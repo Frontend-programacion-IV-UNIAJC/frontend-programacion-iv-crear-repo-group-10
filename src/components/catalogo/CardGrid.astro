@@ -1,0 +1,51 @@
+---
+// CardGrid.astro
+// Rejilla de tarjetas. Una sola linea de Grid reemplaza tres media queries.
+// Props:
+//   recetas   la lista que se dibuja
+//   mostrar   cuantas se ven al cargar (las demas quedan con hidden y el JavaScript las muestra)
+import Card from "./Card.astro";
+import type { Receta } from "../../services/api.js";
+
+// El proyecto usa TypeScript estricto: Props dice que recibe el componente.
+// Con eso TypeScript ya sabe que receta es una Receta e i un numero dentro del map.
+interface Props {
+  recetas: Receta[];
+  mostrar?: number; // el ? la hace opcional
+}
+
+const { recetas, mostrar = recetas.length } = Astro.props;
+
+// Texto en minusculas y sin tildes: asi "Pollo", "pollo" y "POLLO" se encuentran igual.
+const normalizar = (texto: string) =>
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+---
+
+<ul class="rejilla">
+  {recetas.map((receta, i) => (
+    <li
+      hidden={i >= mostrar}
+      data-id={receta.id}
+      data-categoria={receta.categoria}
+      data-dificultad={receta.dificultad}
+      data-buscar={normalizar(
+        [receta.nombre, receta.categoria, receta.area, ...(receta.ingredientes ?? [])].join(" ")
+      )}
+    >
+      <Card receta={receta} prioridad={i < Math.min(3, mostrar)} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .rejilla {
+    display: grid;
+    /* Caben tantas columnas de 260 px como permita el ancho. auto-fill (no auto-fit): si el
+       JavaScript deja una sola tarjeta visible, conserva su ancho y no ocupa toda la fila */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--esp-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
